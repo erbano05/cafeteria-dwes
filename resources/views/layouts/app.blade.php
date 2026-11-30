@@ -22,7 +22,7 @@
             <a href="{{ route('carta') }}">Carta</a>
             <a href="{{ route('horario') }}">Horario</a>
             <a href="{{ route('normas') }}">Normas</a>
-            <a href="{{ url('/pedido') }}">Pedido</a>
+            <a href="{{ route('pedido') }}">Pedido</a>
         </nav>
     </header>
 
