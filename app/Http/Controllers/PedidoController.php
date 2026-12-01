@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\Carta;
 use Illuminate\Http\Request;
 
 class PedidoController extends Controller {
@@ -21,6 +22,11 @@ class PedidoController extends Controller {
     }
 
     function ok() {
-        return view('pedido.ok', ['pedido' => session('pedido')]);
+        $codigo = session('pedido')['codigo'];
+        $unidades = session('pedido')['unidades'];
+        $producto = Carta::carta()[$codigo];
+        $precio = $producto['precio'];
+        $total = $unidades * $precio;
+        return view('pedido.ok', ['pedido' => session('pedido'), 'total' => $total]);
     }
 }
