@@ -2,21 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\Carta;
 use Illuminate\Http\Request;
-
-use function PHPUnit\Framework\isEmpty;
 
 class CartaController extends Controller {
     public function index() {
         return view("carta.index", [
-            "productos" => $this->carta(),
+            "productos" => Carta::carta(),
         ]);
     }
 
     public function view($codigo) {
         $producto = [];
 
-        foreach($this->carta() as $produ) {
+        foreach(Carta::carta() as $produ) {
             if ($produ["codigo"] === $codigo) {
                 $producto = $produ;
                 break;
@@ -30,14 +29,5 @@ class CartaController extends Controller {
         }
 
         abort(404, 'Producto no hallado');
-    }
-
-    private function carta(): array {
-        return [
-            ["codigo" => "A", "nombre" => "Café solo", "precio" => 1.20],
-            ["codigo" => "B", "nombre" => "Café con leche", "precio" => 1.50],
-            ["codigo" => "C", "nombre" => "Bocadillo", "precio" => 2.80],
-            ["codigo" => "D", "nombre" => "Agua", "precio" => 1.00]
-        ];
     }
 }
