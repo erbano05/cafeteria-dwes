@@ -2,32 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Classes\Carta;
+use App\Models\Producto;
 use Illuminate\Http\Request;
 
 class CartaController extends Controller {
     public function index() {
         return view("carta.index", [
-            "productos" => Carta::carta(),
+            "productos" => Producto::orderBy('codigo')->get(),
         ]);
     }
 
     public function view($codigo) {
-        $producto = [];
+        $producto = Producto::where('codigo', $codigo)->first();
 
-        foreach(Carta::carta() as $produ) {
-            if ($produ["codigo"] === $codigo) {
-                $producto = $produ;
-                break;
-            }
-        } //return $producto;
-
-        if(!empty($producto)) {
-            return view('carta.view', [
-                'producto' => $producto
-            ]);
+        if ($producto === null) {
+            abort(404, 'Producto no hallado');
         }
 
-        abort(404, 'Producto no hallado');
+        return view('carta.view', ['producto' => $producto]);
     }
 }
