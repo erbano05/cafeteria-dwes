@@ -19,7 +19,7 @@
         </a>
         <nav class="menu">
             <a href="{{ url('/') }}">Inicio</a>
-            <a href="{{ route('carta') }}">Carta</a>
+            <a href="{{ route('carta.index') }}">Carta</a>
             <a href="{{ route('horario') }}">Horario</a>
             <a href="{{ route('normas') }}">Normas</a>
             <a href="{{ route('pedido') }}">Pedido</a>

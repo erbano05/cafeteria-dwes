@@ -15,4 +15,7 @@
         </a></li>
     @endforeach
 </ul>
+<div>
+    Pulsa <a href="{{ route('carta.create') }}">aquí</a> para crear nuevos productos.
+</div>
 @endsection
