@@ -11,4 +11,8 @@
     <li>{{ $producto->nombre }}</li>
     <li>{{ number_format($producto->precio, 2, ',', '.') }}€</li>
 </ul>
+<form>
+    <button type="button" onclick="window.location.href='{{ route('carta.edit', ['producto' => $producto]) }}'">Editar</button>
+    <button type="button" onclick="window.location.href='{{ route('carta.delete_form', ['producto' => $producto]) }}'">Borrar</button>
+</form>
 @endsection
